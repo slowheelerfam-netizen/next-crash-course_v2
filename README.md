@@ -1,40 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+How to create a Dynamic Route
+1: Create a [username].js inside a users folder
+2: create a default function that returns whatever name you put into the browser path.
+3: Make a default router function:
 
-## Getting Started
+export default function User() {
+    return (
+        <h1>This is user: </h1>
+    )
+}
 
-First, run the development server:
+4: Get the dynamic route query using the useRouter() module and Change the 
+Browser path to show the user you want to use.  Localhost:3000/users/jack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+import { useRouter } from "next/router"
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+export default function User(){
+        const router = useRouter() 
+        console.log(router)
+    return (
+        <h1>this is user: </h1>
+    )
+}
+Search the Inspect and look for the user's name, which you find under query.
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+5: Change the console.log to look at query:
+import { useRouter } from "next/router"
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+export default function User(){
+        const router = useRouter() 
+        console.log(router.query)  *inspect should show 'jack'(=router.query)
+    return (
+        <h1>this is user: </h1>
+    )
+}
+Now you know the property of jack = username
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+import { useRouter } from "next/router"
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+export default function User(){
+        const router = useRouter() 
+        console.log(router.query)
+        const {username} = router.query
+    return (
+        <h1>this is user: {username} </h1>
+    )
+}
+Now the HTML renders this is user: jack (or whatever name you use in the browser path)
